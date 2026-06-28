@@ -83,6 +83,8 @@ def get_blended_style(voice_config: dict[str, float]):
                 blended_style += style
         return blended_style
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=400, detail=f"Voice blending failed: {str(e)}")
 
 # Queues and thread state with maxsize constraints for backpressure

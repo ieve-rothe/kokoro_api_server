@@ -16,7 +16,18 @@ uv pip install -r requirements.txt -c constraints.txt
 python server.py --model /path/to/kokoro-v1.0.onnx --voices /path/to/voices-v1.0.bin --port 8888
 ```
 
+### GPU Acceleration (CUDA)
+
+If your system has an NVIDIA GPU and CUDA/cuDNN installed, you can enable hardware acceleration:
+
+```bash
+uv pip install -r requirements.txt
+uv pip uninstall onnxruntime
+uv pip install onnxruntime-gpu
+```
+
 ## Change Model & Voice Pack Pointers
+
 
 Pass custom paths directly via CLI arguments:
 ```bash
